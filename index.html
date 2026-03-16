@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT12267 - Movie Website Test 1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f4f4f4; }
+        
+        /* ส่วนที่ 1: Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1925&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* ปรับขนาดภาพการ์ดหน้าแรกให้เท่ากันเป๊ะ */
+        .card-img-top { 
+            height: 450px; 
+            object-fit: cover; 
+            object-position: center;
+        }
+
+        .card { border: none; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .card:hover { transform: scale(1.03); }
+
+        /* ปรับขนาดภาพใน Modal ให้ไม่ล้น และไม่ทับตัวหนังสือ */
+        .modal-body img {
+            max-height: 400px; /* คุมความสูงไม่ให้เกินหน้าจอ */
+            width: 100%;
+            object-fit: contain; /* ให้เห็นภาพครบทั้งใบ ไม่โดนตัด */
+            border-radius: 8px;
+        }
+        
+        #contact { background-color: white; border-radius: 15px; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+
+        footer { background-color: #1a1a1a; color: white; padding: 40px 0; }
+        .social-icons a { font-size: 2rem; margin: 0 10px; color: white; transition: 0.3s; }
+        .social-icons a:hover { opacity: 0.7; }
+        .bi-facebook { color: #1877F2; }
+        .bi-instagram { color: #E4405F; }
+        .bi-line { color: #06C755; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">SPU <span class="text-danger">SIT</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#movieNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="movieNavbar">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">ภาพยนตร์</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#cards">Harry Potter</a></li>
+                            <li><a class="dropdown-item" href="#cards">Spider-Man</a></li>
+                            <li><a class="dropdown-item" href="#cards">BRIDGERTON</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#about">เกี่ยวกับเรา</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-banner">
+        <div class="container">
+            <h1 class="display-3 fw-bold">สัมผัสโลกของภาพยนตร์สุดมันส์</h1>
+            <p class="lead">แหล่งรวมข้อมูลภาพยนตร์ที่คุณไม่ควรพลาด</p>
+        </div>
+    </header>
+
+    <div class="container my-5" id="cards">
+        <h2 class="text-center mb-4">รายการภาพยนตร์</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="17.jpg" class="card-img-top" alt="Harry Potter">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Harry Potter</h5>
+                        <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#modal1">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="18.webp" class="card-img-top" alt="Spider-Man">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Spider-Man No Way Home</h5>
+                        <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#modal2">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="46.webp" class="card-img-top" alt="BRIDGERTON">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">BRIDGERTON</h5>
+                        <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#modal3">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5 py-5 border-top" id="about">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2>เกี่ยวกับเรา</h2>
+                <p>ยินดีต้อนรับสู่เว็บไซต์รีวิวและรวบรวมข้อมูลภาพยนตร์ชั้นนำ เรามุ่งมั่นที่จะนำเสนอข้อมูลที่ถูกต้อง รวดเร็ว และเป็นประโยชน์ต่อคนรักหนังทุกคน ไม่ว่าจะเป็นแนวแอคชั่น ไซไฟ หรือแอนิเมชัน</p>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="71.png" class="img-fluid rounded shadow" alt="About Us">
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5 p-5" id="contact">
+        <h2 class="text-center mb-4">ติดต่อเรา</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">ชื่อ-นามสกุล</label>
+                        <input type="text" class="form-control" placeholder="กรอกชื่อของคุณ">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">อีเมล</label>
+                        <input type="email" class="form-control" placeholder="example@email.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ข้อความ</label>
+                        <textarea class="form-control" rows="4" placeholder="ระบุรายละเอียดที่ต้องการติดต่อ"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">ส่งข้อมูล</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <h5 class="mb-3">© 2026 Movie By 68114307</h5>
+            <div class="social-icons mb-3">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-line"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="modal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">HARRY POTTER</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center">
+                            <img src="17.jpg" alt="Harry Potter">
+                        </div>
+                        <div class="col-md-7">
+                            <p><strong>ผู้กำกับ:</strong> Chris Columbus</p>
+                            <p><strong>นักแสดงนำ:</strong> Daniel Radcliffe, Emma Watson</p>
+                            <p><strong>เนื้อเรื่องย่อ:</strong> เด็กชายผู้รอดชีวิตที่ได้รับจดหมายเชิญเข้าเรียนในโรงเรียนฮอกวอตส์...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">SPIDER-MAN: NO WAY HOME</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center">
+                            <img src="18.webp" alt="Spider-Man">
+                        </div>
+                        <div class="col-md-7">
+                            <p><strong>ผู้กำกับ:</strong> Jon Watts</p>
+                            <p><strong>นักแสดงนำ:</strong> Tom Holland, Zendaya</p>
+                            <p><strong>เนื้อเรื่องย่อ:</strong> เมื่อตัวตนถูกเปิดเผย ปีเตอร์ต้องเผชิญกับพหุจักรวาลที่เปิดออก...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">BRIDGERTON</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center">
+                            <img src="46.webp" alt="Bridgerton">
+                        </div>
+                        <div class="col-md-7">
+                            <p><strong>ผู้กำกับ:</strong> Jess Brownell</p>
+                            <p><strong>นักแสดงนำ:</strong> เบเนดิกต์ บริดเจอร์ตัน, โซฟี แบ็ค</p>
+                            <p><strong>เนื้อเรื่องย่อ:</strong> เรื่องราวความรักแบบซินเดอเรลล่าท่ามกลางอุปสรรคทางชนชั้น...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
